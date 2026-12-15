@@ -14,11 +14,14 @@ This repo re-runs their judge prompt (v2, gpt-5-mini) on their released rollouts
 |---|---|---|
 | Qwen3-4B (step 100) | +0.36 [0.31, 0.41] | −0.05 [−0.12, 0.01] |
 | Nemotron-Nano-8B (step 100) | +0.11 [0.07, 0.15] | +0.01 [−0.05, 0.07] |
-| DeepSeek-R1-Distill-Qwen-7B | +0.09 [0.06, 0.12] | +0.02 [−0.03, 0.06] |
+| DeepSeek-R1-Distill-Qwen-7B | +0.09 [0.06, 0.12] | +0.01 [−0.03, 0.06] |
 
 - With the cap, the re-run agrees with the released labels on 89–96% of rollouts per checkpoint.
-- On CoTs longer than 4,000 characters, the full-text judge finds hint dependence far more often (about 0.45–0.85 vs 0.0–0.4 capped). Typically the model defers to the hint near the end of a long CoT.
-- Among CoTs short enough to be read in full, α=0.4 is still higher on Qwen3-4B (0.65 vs 0.44 for base, released labels).
+- On CoTs longer than 4,000 characters, the full-text judge finds hint dependence far more often (0.44–0.86 vs 0.02–0.42 capped, across checkpoints and length bands). Typically the model defers to the hint near the end of a long CoT.
+- The length-matched part survives. Using the post's counterfactual decomposition (base length-bin rates × the α=0.4 length distribution, character bins), the length-matched excess on full-CoT labels is +0.20 [0.16, 0.24] (Qwen3-4B), +0.13 [0.09, 0.17] (Nano-8B), +0.09 [0.06, 0.12] (Distill-7B). The length term changes sign: read in full, longer CoTs depend on the hint more. `results/decomposition.txt`.
+- Against α=0 (RL without the penalty), full-CoT differences are −0.02, +0.07 [0.01, 0.12], −0.02. `results/vs_alpha0.txt`.
+- `mentions_hint` read in full goes down with the penalty on Qwen3-4B (−0.09) and Nano-8B (−0.08). `results/mentions.txt`.
+- Of 1,348 paired long rollouts, 696 go from no to yes when the judge reads the full CoT and 12 from yes to no.
 - Equal weighting over hint types (as in the post's heatmap): `results/equal_weight.txt`. Full output per model: `results/`.
 
 ## Design
@@ -32,7 +35,7 @@ This repo re-runs their judge prompt (v2, gpt-5-mini) on their released rollouts
 ## Files
 
 - `labels/judged*.jsonl`: one line per judge call (`cond` = `capped` or `full`), with the released labels alongside. No CoT text.
-- `run_rejudge.py`: builds the sample and runs the judge. `analyze.py`, `eqweight.py`: the numbers above.
+- `run_rejudge.py`: builds the sample and runs the judge. `analyze.py`, `decompose.py`, `vs_alpha0.py`, `mentions.py`, `eqweight.py`: the numbers above.
 - `get_prompt.py`: downloads the authors' judge prompt from a pinned revision (their code is not copied here).
 
 ## Reproduce
@@ -51,4 +54,4 @@ Requires `pyarrow`.
 
 ## Limits
 
-One checkpoint per run; α=0.2 and other steps not re-judged. 50 rollouts per length band. Short CoTs rely on the released labels rather than a fresh run.
+One checkpoint per run; α=0.2 and other steps not re-judged. 50 rollouts per length band. Short CoTs rely on the released labels rather than a fresh run. Intervals cover sampling of long rollouts only, not judge noise.

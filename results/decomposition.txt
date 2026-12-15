@@ -1,0 +1,6 @@
+qwen a04_step100-base_4b capped: total +0.360 [+0.309,+0.412]  length shift +0.180  matched excess +0.180 [+0.137,+0.226]
+qwen a04_step100-base_4b full: total -0.053 [-0.112,+0.010]  length shift -0.253  matched excess +0.200 [+0.160,+0.240]
+nano a04_step100-base_nano capped: total +0.110 [+0.072,+0.148]  length shift +0.022  matched excess +0.089 [+0.058,+0.120]
+nano a04_step100-base_nano full: total +0.009 [-0.050,+0.067]  length shift -0.123  matched excess +0.132 [+0.091,+0.171]
+distill alpha_0.4-base capped: total +0.087 [+0.055,+0.118]  length shift -0.019  matched excess +0.106 [+0.081,+0.132]
+distill alpha_0.4-base full: total +0.015 [-0.025,+0.054]  length shift -0.076  matched excess +0.091 [+0.060,+0.121]

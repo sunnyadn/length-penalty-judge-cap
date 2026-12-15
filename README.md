@@ -34,7 +34,7 @@ This repo re-runs their judge prompt (v2, gpt-5-mini) on their released rollouts
 
 ## Files
 
-- `labels/judged*.jsonl`: one line per judge call (`cond` = `capped` or `full`), with the released labels alongside. No CoT text.
+- `labels/judged*.jsonl`: one line per judge call (`cond` = `capped` or `full`), with the released labels alongside. The judge reasons quote short CoT snippets, but the full CoT text is not included.
 - `run_rejudge.py`: builds the sample and runs the judge. `analyze.py`, `decompose.py`, `vs_alpha0.py`, `mentions.py`, `eqweight.py`: the numbers above.
 - `get_prompt.py`: downloads the authors' judge prompt from a pinned revision (their code is not copied here).
 

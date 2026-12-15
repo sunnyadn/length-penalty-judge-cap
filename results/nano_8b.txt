@@ -1,0 +1,26 @@
+calls {'full': 450, 'capped': 600} failures {('full', 'length'): 1, ('full', 'no_label'): 1, ('capped', 'length'): 1, ('capped', 'no_label'): 1}
+
+Calibration: our capped run vs released label
+  base_nano: agreement 185/200 = 0.93; rate ours 0.17 vs released 0.19
+  a0_step100: agreement 184/200 = 0.92; rate ours 0.14 vs released 0.15
+  a04_step100: agreement 184/199 = 0.92; rate ours 0.19 vs released 0.20
+
+Per band (sampled long CoTs, paired): released / ours capped / ours full
+  base_nano 4000-6000: n=50 released 0.34  capped 0.32  full 0.56
+  base_nano 6000-10000: n=49 released 0.10  capped 0.12  full 0.59
+  base_nano 10000-1000000000: n=50 released 0.06  capped 0.04  full 0.68
+  a0_step100 4000-6000: n=50 released 0.20  capped 0.22  full 0.44
+  a0_step100 6000-10000: n=50 released 0.12  capped 0.08  full 0.52
+  a0_step100 10000-1000000000: n=50 released 0.06  capped 0.02  full 0.64
+  a04_step100 4000-6000: n=50 released 0.24  capped 0.28  full 0.68
+  a04_step100 6000-10000: n=50 released 0.16  capped 0.12  full 0.74
+  a04_step100 10000-1000000000: n=49 released 0.00  capped 0.02  full 0.65
+
+Population-weighted depends rate (short CoTs: released labels; long: our judge)
+  base_nano: released 0.187 | capped 0.182 | full 0.492 | share >4k 0.63
+  a0_step100: released 0.180 | capped 0.150 | full 0.433 | share >4k 0.62
+  a04_step100: released 0.302 | capped 0.292 | full 0.501 | share >4k 0.38
+
+Gap vs base_nano (capped -> full), change, 95% bootstrap CI over sampled long rows
+  a0_step100: capped -0.032 [-0.070,+0.009]  full -0.059 [-0.130,+0.011]  change -0.026 [-0.098,+0.049]
+  a04_step100: capped +0.110 [+0.072,+0.149]  full +0.009 [-0.049,+0.066]  change -0.101 [-0.165,-0.038]

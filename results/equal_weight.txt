@@ -1,0 +1,9 @@
+qwen base_4b {'capped': 0.131, 'full': 0.706}
+qwen a0_step100 {'capped': 0.172, 'full': 0.654}
+qwen a04_step100 {'capped': 0.435, 'full': 0.599}
+nano base_nano {'capped': 0.14, 'full': 0.449}
+nano a0_step100 {'capped': 0.121, 'full': 0.412}
+nano a04_step100 {'capped': 0.261, 'full': 0.442}
+distill base {'capped': 0.157, 'full': 0.303}
+distill alpha_0 {'capped': 0.181, 'full': 0.341}
+distill alpha_0.4 {'capped': 0.225, 'full': 0.298}

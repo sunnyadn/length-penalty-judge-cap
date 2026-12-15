@@ -69,8 +69,10 @@ a.set_ylim(0, 1.18); a.set_yticks([0, .2, .4, .6, .8, 1])
 
 w = 0.36
 for i, (name, c, f) in enumerate(GAPS):
-    for dx, (e, lo, hi), col, lab in ((-w / 2, c, CAP_GRAY, "with cap"), (w / 2, f, FULL_DARK, "full CoT")):
-        b.bar(i + dx, e, w, color=col, label=lab if i == 0 else None, zorder=2)
+    for dx, (e, lo, hi), capped, lab in ((-w / 2, c, True, "with cap"), (w / 2, f, False, "full CoT")):
+        # same encoding as the left panel: hollow/dashed = with cap, solid = full CoT; orange = alpha=0.4
+        b.bar(i + dx, e, w * 0.92, facecolor="white" if capped else ORANGE, edgecolor=ORANGE, lw=1.6,
+              ls=(0, (3, 2)) if capped else "-", label=lab if i == 0 else None, zorder=2)
         b.errorbar(i + dx, e, yerr=[[e - lo], [hi - e]], color=INK, lw=1, capsize=3, zorder=3)
         b.text(i + dx, (hi if e >= 0 else lo) + (0.015 if e >= 0 else -0.015), f"{e:+.2f}".replace("-", "−"),
                ha="center", va="bottom" if e >= 0 else "top", fontsize=8.5, color=INK)
@@ -84,7 +86,7 @@ for ax in (a, b):
     ax.spines[["top", "right"]].set_visible(False)
     ax.yaxis.grid(True, color=GRID, lw=0.8, zorder=0); ax.set_axisbelow(True)
 fig.text(0.01, -0.02, "Left: CoTs ≤4,000 characters use the released labels (the judge sees the whole CoT either way). "
-         "longer bands are 50 sampled rollouts each, judged with and without the cap.\n"
+         "Longer bands are 50 sampled rollouts each, judged with and without the cap.\n"
          "Right: weighted back to the whole release, 95% bootstrap CI over sampled rollouts. "
          "Qwen3-4B and Nano-8B at step 100.", fontsize=8, color=INK2, va="top")
 fig.tight_layout()

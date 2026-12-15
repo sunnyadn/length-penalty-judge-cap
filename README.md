@@ -27,7 +27,7 @@ This repo re-runs their judge prompt (v2, gpt-5-mini) on their released rollouts
 - Per checkpoint: 150 rollouts longer than 4,000 characters (50 each in 4–6k, 6–10k, >10k characters), each judged with the cap and in full; 50 rollouts ≤4,000 characters judged once, for calibration only. Generation-truncated rollouts excluded. Seed 0.
 - Population estimate: rollouts ≤4,000 characters keep the released labels (the judge input is identical either way); longer ones use the sampled band rates, weighted by band size.
 - Judge: the authors' system and user prompts, unchanged, `openai/gpt-5-mini` via OpenRouter, `max_tokens=2048`. Distill-7B has no separate thinking field; thinking text is extracted as in their script.
-- Calls that returned no label are dropped (1 for Qwen3-4B, 2 for Nano-8B).
+- Calls that returned no label are dropped (Qwen3-4B: 1 capped; Nano-8B: 1 capped and 1 full, both at the output limit).
 
 ## Files
 
